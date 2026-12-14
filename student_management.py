@@ -4,6 +4,13 @@ import pandas as tusk
 
 spin.title("Student Performance Dashboard")
 
+# Function to display tables with numbering starting from 1
+def show_table(df):
+    df = df.copy()
+    df.index = range(1, len(df) + 1)
+    spin.dataframe(df, use_container_width=True)
+
+
 # Initialize student records
 if "students" not in spin.session_state:
     spin.session_state.students = []
@@ -50,7 +57,7 @@ if students:
 
     # Student records
     spin.subheader("Student Records")
-    spin.dataframe(df, use_container_width=True)
+    show_table(df)
 
     # Filter students
     spin.subheader("Filter Students")
@@ -60,12 +67,12 @@ if students:
     with col1:
         if spin.button("Show Passing Students"):
             passing = df[df["Marks"] >= 50]
-            spin.dataframe(passing, use_container_width=True)
+            show_table(passing)
 
     with col2:
         if spin.button("Show Failing Students"):
             failing = df[df["Marks"] < 50]
-            spin.dataframe(failing, use_container_width=True)
+            show_table(failing)
 
     # Subject analysis
     spin.subheader("Number of Students in Each Subject")
@@ -81,9 +88,8 @@ if students:
         Student_Count=("Name", "count"),
         Average=("Marks", "mean")
     ).reset_index()
-    subject_stats.index = range(1, len(subject_stats) + 1)
 
-    spin.dataframe(subject_stats, use_container_width=True)
+    show_table(subject_stats)
 
     # Subject with highest average
     average_marks = df.groupby("Subject")["Marks"].mean()
@@ -98,13 +104,13 @@ if students:
     spin.subheader("Top 3 Students")
 
     top_students = df.nlargest(3, "Marks")[["Name", "Subject", "Marks"]]
-    spin.table(top_students)
+    show_table(top_students)
 
     # Lowest 2 students
     spin.subheader("Lowest 2 Students")
 
     lowest_students = df.nsmallest(2, "Marks")[["Name", "Subject", "Marks"]]
-    spin.table(lowest_students)
+    show_table(lowest_students)
 
     # Student ranking
     spin.subheader("Student Ranking")
@@ -114,10 +120,7 @@ if students:
         ascending=False
     )
 
-    spin.dataframe(
-        df.sort_values("Rank"),
-        use_container_width=True
-    )
+    show_table(df.sort_values("Rank"))
 
     # Highest and lowest marks by subject
     spin.subheader("Highest Marks in Each Subject")
@@ -149,7 +152,7 @@ if students:
             ascending=True
         )
 
-    spin.dataframe(sorted_df, use_container_width=True)
+    show_table(sorted_df)
 
     # Passing students sorted
     spin.subheader("Passing Students - Sorted")
@@ -161,7 +164,7 @@ if students:
         ascending=False
     )
 
-    spin.dataframe(sorted_passing, use_container_width=True)
+    show_table(sorted_passing)
 
     # Marks comparison
     spin.subheader("Marks Comparison")
