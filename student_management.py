@@ -81,6 +81,7 @@ if students:
         Student_Count=("Name", "count"),
         Average=("Marks", "mean")
     ).reset_index()
+    subject_stats.index = range(1, len(subject_stats) + 1)
 
     spin.dataframe(subject_stats, use_container_width=True)
 
